@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Fixture de test pour parse_rss_xml(). Format RSS 2.0 standard, construit
+  manuellement (le fetch réel n'a pas pu récupérer les octets bruts depuis cet
+  environnement). Le CONTENU de chaque item est reformulé à partir de vraie
+  actualité économique béninoise récente identifiée par recherche web (juillet-
+  août 2026) — reformulé plutôt que copié, par respect du droit d'auteur des
+  médias sources. L'objectif est de valider la logique de parsing sur des sujets
+  réels, pas de republier des articles.
+-->
+<rss version="2.0">
+  <channel>
+    <title>Flux de test</title>
+    <item>
+      <title>Extension du Port de Cotonou : une nouvelle phase de modernisation engagée</title>
+      <description>Le Port Autonome de Cotonou a formalisé auprès de ses concessionnaires une nouvelle étape de modernisation de ses infrastructures, dans une note officielle datée de juin 2026.</description>
+      <link>https://leconomistebenin.com/port-cotonou-modernisation-2026</link>
+      <pubDate>Thu, 11 Jun 2026 09:00:00 +0000</pubDate>
+      <category>Économie</category>
+    </item>
+    <item>
+      <title>Le Trésor public béninois lève plus que prévu sur le marché régional de l'UMOA</title>
+      <description>Une émission de bons du Trésor a été largement sursouscrite sur le marché régional, confirmant l'intérêt des investisseurs pour la signature béninoise.</description>
+      <link>https://leconomistebenin.com/tresor-emission-bons-2026</link>
+      <pubDate>Mon, 15 Jun 2026 08:30:00 +0000</pubDate>
+      <category>Finance</category>
+    </item>
+    <item>
+      <title>BRVM : cotation prochaine de deux emprunts obligataires béninois</title>
+      <description>Deux emprunts obligataires émis par l'État béninois pour un montant cumulé proche de 142 milliards de FCFA doivent être cotés à la Bourse Régionale des Valeurs Mobilières.</description>
+      <link>https://beninsite.net/brvm-cotation-emprunts-benin</link>
+      <pubDate>Fri, 30 Jan 2026 07:00:00 +0000</pubDate>
+      <category>Bourse</category>
+    </item>
+    <item>
+      <title>Exportations béninoises en forte hausse au premier trimestre 2026</title>
+      <description>Selon l'institut national de la statistique, les exportations de marchandises ont fortement progressé, portées notamment par le coton et le soja.</description>
+      <link>https://leconomistebenin.com/exportations-t1-2026</link>
+      <pubDate>Wed, 08 Apr 2026 10:15:00 +0000</pubDate>
+      <category>Économie</category>
+    </item>
+    <item>
+      <title>Un félin rare aperçu dans une réserve naturelle du nord du pays</title>
+      <description>Des agents de la réserve ont photographié un animal rarement observé dans la zone, une première depuis plusieurs années.</description>
+      <link>https://beninsite.net/faune-reserve-nord</link>
+      <pubDate>Tue, 02 Jun 2026 12:00:00 +0000</pubDate>
+      <category>Environnement</category>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar — Veille d'opportunités, Bénin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e7ddc4; --bg-panel:#f5efdf; --bg-panel-2:#efe6d0;
+    --ink:#1c2a3a; --ink-soft:#54637a; --ink-faint:#8c8672; --line:#c9bd9c;
+    --stamp-red:#a13a26; --stamp-red-bg:#a13a2614;
+    --stamp-gold:#a97a1f; --stamp-gold-bg:#a97a1f16;
+    --stamp-gray:#726c5c; --stamp-gray-bg:#726c5c14;
+    --petrol:#1e5955; --petrol-deep:#163f3c;
+    --paper-shadow:0 1px 0 rgba(28,42,58,0.05), 0 8px 20px -12px rgba(28,42,58,0.25);
+    --radius:10px;
+    --font-display:'Zilla Slab', serif; --font-body:'Work Sans', sans-serif; --font-mono:'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); background-image:radial-gradient(rgba(28,42,58,0.035) 1px, transparent 1px); background-size:3px 3px; color:var(--ink); font-family:var(--font-body); line-height:1.5; -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1060px; margin:0 auto; padding:0 20px 80px}
+  button{font-family:inherit; cursor:pointer}
+  button:focus-visible, input:focus-visible, .card:focus-visible{outline:2px solid var(--petrol); outline-offset:2px}
+
+  .masthead{border-bottom:3px double var(--ink); padding:28px 0 16px; margin-bottom:22px}
+  .masthead-top{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap}
+  .wordmark{font-family:var(--font-display); font-weight:700; font-size:clamp(34px,6vw,52px); letter-spacing:0.5px; margin:0; line-height:0.95}
+  .wordmark span{color:var(--stamp-red)}
+  .tagline{font-family:var(--font-mono); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-soft); margin:6px 0 0}
+  .masthead-meta{font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); text-align:right}
+  .masthead-meta .count{color:var(--stamp-red); font-weight:600}
+
+  .toolbar{display:flex; gap:10px; align-items:center; margin:18px 0 8px; flex-wrap:wrap}
+  .search-box{flex:1; min-width:200px; position:relative; display:flex; align-items:center; background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius); padding:0 14px}
+  .search-box svg{flex-shrink:0; color:var(--ink-faint)}
+  .search-box input{flex:1; border:0; background:transparent; padding:12px 10px; font-family:var(--font-body); font-size:14px; color:var(--ink)}
+  .search-box input:focus{outline:none}
+  .search-box input::placeholder{color:var(--ink-faint)}
+  .icon-btn{position:relative; width:44px; height:44px; border-radius:var(--radius); background:var(--bg-panel); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--ink); flex-shrink:0}
+  .badge-dot{position:absolute; top:7px; right:8px; min-width:15px; height:15px; padding:0 3px; border-radius:999px; background:var(--stamp-red); color:#fff; font-family:var(--font-mono); font-size:9px; display:flex; align-items:center; justify-content:center}
+  .scan-btn{display:flex; align-items:center; gap:8px; background:var(--ink); color:var(--bg-panel); border:0; border-radius:var(--radius); padding:0 18px; height:44px; font-size:13px; font-weight:500; flex-shrink:0; white-space:nowrap}
+  .scan-btn:hover{background:var(--petrol-deep)}
+  .scan-btn[disabled]{opacity:0.6; cursor:default}
+  .spin{animation:spin 0.9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .status-line{font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); margin:0 0 20px; min-height:16px}
+
+  .quote-strip{background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px 20px; margin-bottom:22px; transform:rotate(-0.4deg); box-shadow:var(--paper-shadow)}
+  .quote-strip .label{font-family:var(--font-mono); font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-faint); margin:0 0 6px}
+  .quote-strip p.q{font-family:var(--font-display); font-style:italic; font-size:17px; margin:0}
+
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin:0 0 12px; gap:12px; flex-wrap:wrap}
+  .section-head h2{font-family:var(--font-display); font-size:19px; font-weight:600; margin:0; padding-bottom:6px; border-bottom:2px solid var(--ink); display:inline-block}
+  .section-head .meta{font-family:var(--font-mono); font-size:11px; color:var(--ink-faint)}
+
+  .news-block{background:var(--bg-panel-2); border:1px solid var(--line); border-radius:var(--radius); padding:6px 20px 14px; margin-bottom:26px}
+  .news-item{padding:12px 0; border-bottom:1px dashed var(--line); font-size:13.5px}
+  .news-item:last-child{border-bottom:0}
+  .news-item .fait{font-weight:600}
+  .news-item .impl{color:var(--ink-soft)}
+  .news-item .arrow{color:var(--stamp-red); margin:0 4px}
+
+  .profile-block{background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px 18px; margin-bottom:20px}
+  .profile-block .label{font-family:var(--font-mono); font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-faint); margin:0 0 8px}
+  .profile-chips{display:flex; gap:8px; flex-wrap:wrap}
+
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px}
+  .chip{font-family:var(--font-mono); font-size:12px; letter-spacing:0.4px; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--bg-panel); color:var(--ink-soft); transition:all .15s ease}
+  .chip.active{background:var(--ink); color:var(--bg-panel); border-color:var(--ink)}
+  .chip.profile-on{border-color:var(--petrol); color:var(--petrol-deep)}
+  .chip:hover{border-color:var(--ink-soft)}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-bottom:36px}
+  .card{position:relative; background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--paper-shadow); transition:transform .18s ease; display:flex; flex-direction:column; opacity:0; animation:riseIn .5s ease forwards}
+  .card:hover{transform:translateY(-3px)}
+  .card.hidden{display:none}
+  .card.is-new::before{content:"Nouveau"; position:absolute; top:-9px; left:14px; background:var(--stamp-red); color:#fff; font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.5px; text-transform:uppercase; padding:3px 8px; border-radius:4px}
+  @keyframes riseIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+  @media (prefers-reduced-motion: reduce){ .card{animation:none; opacity:1} .card:hover{transform:none} .spin{animation:none} html{scroll-behavior:auto} }
+
+  .card-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px}
+  .sector-tag{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.5px; text-transform:uppercase; color:var(--ink-soft)}
+  .stamp{font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase; padding:5px 10px; border-radius:3px; border:1.5px solid currentColor; transform:rotate(-4deg); white-space:nowrap}
+  .stamp.confirme{color:var(--stamp-red); background:var(--stamp-red-bg)}
+  .stamp.corrobore{color:var(--stamp-gold); background:var(--stamp-gold-bg)}
+  .stamp.faible{color:var(--stamp-gray); background:var(--stamp-gray-bg); border-style:dashed}
+
+  .card h3{font-family:var(--font-display); font-size:16.5px; font-weight:600; margin:0 0 8px; line-height:1.3}
+  .card .desc{font-size:13px; color:var(--ink-soft); margin:0 0 12px; flex-grow:1; line-height:1.55}
+  .meta-row{display:flex; gap:14px; font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); margin-bottom:14px; flex-wrap:wrap}
+  .meta-row span{display:flex; align-items:center; gap:4px}
+
+  .card-actions{display:flex; gap:8px; margin-bottom:10px}
+  .mini-btn{flex:1; background:transparent; border:1px solid var(--line); border-radius:7px; padding:8px 6px; font-size:11.5px; color:var(--ink-soft); display:flex; align-items:center; justify-content:center; gap:5px}
+  .mini-btn.on{background:var(--petrol); color:#fff; border-color:var(--petrol)}
+
+  .dev-btn{width:100%; background:var(--ink); color:var(--bg-panel); border:0; border-radius:8px; padding:11px 14px; font-size:13px; font-weight:500; display:flex; align-items:center; justify-content:center; gap:6px; transition:background .15s}
+  .dev-btn:hover{background:var(--petrol-deep)}
+  .no-result{font-family:var(--font-mono); font-size:12px; color:var(--ink-faint); padding:20px 4px}
+
+  .brvm-panel{background:var(--petrol); color:#eef4f2; border-radius:var(--radius); padding:20px; margin-bottom:30px}
+  .brvm-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px}
+  .brvm-head h2{font-family:var(--font-display); font-size:18px; margin:0; color:#fff; display:flex; align-items:center; gap:8px}
+  .live-dot{width:7px; height:7px; border-radius:50%; background:#8fd9c4; display:inline-block; animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1} 50%{opacity:0.3}}
+  .brvm-head .meta{font-family:var(--font-mono); font-size:11px; color:#bcd6d1}
+  .ticker-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:14px}
+  .ticker{background:rgba(255,255,255,0.07); border-radius:8px; padding:10px 12px}
+  .ticker .code{font-family:var(--font-mono); font-size:11px; color:#bcd6d1; margin:0}
+  .ticker .val{font-family:var(--font-display); font-size:17px; margin:3px 0 0; color:#fff; transition:color .3s}
+  .ticker .chg{font-family:var(--font-mono); font-size:12px; margin:2px 0 0}
+  .chg.up{color:#8fd9c4} .chg.down{color:#e2a196}
+  .brvm-corr{font-size:13px; color:#dcece8; margin:0 0 12px; line-height:1.6}
+  .brvm-disclaimer{font-family:var(--font-mono); font-size:10.5px; color:#a9c7c2; border-top:1px solid rgba(255,255,255,0.15); padding-top:10px; margin:0; line-height:1.6}
+
+  .settings-block{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:30px; font-family:var(--font-mono); font-size:11px; color:var(--ink-faint)}
+  .settings-block button{background:none; border:1px solid var(--line); border-radius:7px; padding:7px 12px; color:var(--ink-soft); font-family:var(--font-mono); font-size:11px}
+  .settings-block button:hover{border-color:var(--stamp-red); color:var(--stamp-red)}
+
+  footer{text-align:center; font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); padding-top:20px; border-top:1px solid var(--line)}
+
+  .modal-bg{position:fixed; inset:0; background:rgba(28,32,42,0.55); display:none; align-items:center; justify-content:center; padding:20px; z-index:50}
+  .modal-bg.open{display:flex}
+  .modal{background:var(--bg-panel); border-radius:14px; max-width:480px; width:100%; max-height:85vh; overflow-y:auto; padding:26px; box-shadow:0 20px 60px -20px rgba(0,0,0,0.5)}
+  .modal-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:14px}
+  .modal h3{font-family:var(--font-display); font-size:19px; margin:0}
+  .modal-close{background:none; border:0; color:var(--ink-soft); padding:4px}
+  .modal ol{padding-left:20px; margin:0 0 16px; font-size:13.5px; color:var(--ink-soft); line-height:1.8}
+  .modal ol li::marker{font-family:var(--font-mono); color:var(--stamp-red)}
+  .modal .src{font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); border-top:1px dashed var(--line); padding-top:12px; line-height:1.7}
+
+  .alert-panel{position:absolute; top:52px; right:20px; width:300px; max-width:calc(100vw - 40px); background:var(--bg-panel); border:1px solid var(--line); border-radius:12px; box-shadow:0 20px 50px -20px rgba(0,0,0,0.4); z-index:40; display:none; overflow:hidden}
+  .alert-panel.open{display:block}
+  .alert-panel h4{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:1px; margin:0; padding:12px 16px; border-bottom:1px solid var(--line); color:var(--ink-faint)}
+  .alert-item{padding:12px 16px; border-bottom:1px dashed var(--line); font-size:12.5px}
+  .alert-item:last-child{border-bottom:0}
+  .alert-item .t{color:var(--ink-faint); font-family:var(--font-mono); font-size:10px; display:block; margin-top:3px}
+  .alert-empty{padding:20px 16px; font-size:12px; color:var(--ink-faint); font-family:var(--font-mono)}
+  .toolbar-wrap{position:relative}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0)}
+
+  .search-hero{margin-bottom:30px}
+  .hero-form{display:flex; gap:10px; flex-wrap:wrap}
+  .hero-box{flex:1; min-width:220px; display:flex; align-items:center; gap:10px; background:var(--bg-panel); border:1.5px solid var(--ink); border-radius:14px; padding:0 16px; box-shadow:var(--paper-shadow); transition:box-shadow .2s}
+  .hero-box:focus-within{box-shadow:0 0 0 3px rgba(30,89,85,0.18)}
+  .hero-box svg{color:var(--ink-faint); flex-shrink:0}
+  .hero-box input{flex:1; border:0; background:transparent; padding:16px 4px; font-family:var(--font-body); font-size:15.5px; color:var(--ink)}
+  .hero-box input:focus{outline:none}
+  .hero-box input::placeholder{color:var(--ink-faint)}
+  .hero-submit{background:var(--ink); color:var(--bg-panel); border:0; border-radius:14px; padding:0 26px; font-size:14px; font-weight:500; transition:background .15s}
+  .hero-submit:hover{background:var(--petrol-deep)}
+  .hero-hint{font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); margin:10px 2px 0}
+
+  .search-panel{margin-top:18px; background:var(--bg-panel-2); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; animation:riseIn .35s ease}
+  .search-loading{font-family:var(--font-mono); font-size:12px; color:var(--ink-soft)}
+  .synthese{font-family:var(--font-display); font-size:15.5px; line-height:1.6; margin:0 0 16px; padding-bottom:14px; border-bottom:1px dashed var(--line)}
+  .result-list{display:flex; flex-direction:column; gap:10px; margin-bottom:16px}
+  .result-item{display:block; width:100%; text-align:left; background:var(--bg-panel); border:1px solid var(--line); border-radius:9px; padding:12px 14px; transition:border-color .15s, transform .15s}
+  .result-item:hover{border-color:var(--petrol); transform:translateX(2px)}
+  .result-item .r-top{display:flex; justify-content:space-between; gap:10px; margin-bottom:4px}
+  .result-item .r-type{font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:var(--petrol-deep)}
+  .result-item .r-title{font-family:var(--font-display); font-size:14.5px; font-weight:600; margin:0 0 4px}
+  .result-item .r-extract{font-size:12.5px; color:var(--ink-soft); margin:0; line-height:1.5}
+  .followup{display:flex; gap:8px; flex-wrap:wrap}
+  .followup-chip{font-family:var(--font-mono); font-size:12px; padding:8px 14px; border-radius:999px; border:1px dashed var(--petrol); color:var(--petrol-deep); background:transparent; transition:background .15s}
+  .followup-chip:hover{background:var(--petrol); color:#fff; border-style:solid}
+  .followup-chip::before{content:"→ "}
+
+  @media (max-width:560px){ .masthead-top{flex-direction:column; align-items:flex-start} .masthead-meta{text-align:left} }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 21a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.6 7-11a7 7 0 1 0-14 0c0 4.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18.3 5.6 21.7 7 14.5 1.7 9.5l7.2-.9z"/></symbol>
+  <symbol id="i-slash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></symbol>
+</svg>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <div>
+        <p class="wordmark">R A D A<span>R</span></p>
+        <p class="tagline">Veille d'opportunités — République du Bénin</p>
+      </div>
+      <div class="masthead-meta">
+        Dernier scan : <span id="scan-time">05.07.2026 — 06:00</span><br>
+        <span class="count" id="visible-count">6</span> signaux actifs · <span id="doc-count">184</span> documents analysés
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <button class="icon-btn" id="bell-btn" aria-label="Voir les notifications" onclick="toggleAlerts()">
+        <svg width="18" height="18"><use href="#i-bell"/></svg>
+        <span class="badge-dot" id="alert-count" style="display:none">0</span>
+      </button>
+      <button class="scan-btn" id="scan-btn" onclick="runScan()">
+        <svg width="15" height="15"><use href="#i-refresh"/></svg>
+        <span id="scan-btn-label">Lancer un scan</span>
+      </button>
+      <button class="scan-btn" id="scan-real-btn" onclick="runRealScan()" style="background:var(--petrol)" title="Va chercher les vraies données sur SIGMAP, la presse et la BRVM">
+        <svg width="15" height="15"><use href="#i-refresh"/></svg>
+        <span id="scan-real-btn-label">Scan réel (3 sources)</span>
+      </button>
+    </div>
+    <div class="alert-panel" id="alert-panel">
+      <h4>Alertes récentes</h4>
+      <div id="alert-list"></div>
+    </div>
+  </div>
+  <p class="status-line" id="status-line"></p>
+
+  <section class="search-hero" aria-labelledby="search-h">
+    <h2 id="search-h" class="sr-only">Rechercher dans toutes les données</h2>
+    <form class="hero-form" id="hero-form">
+      <label class="hero-box">
+        <svg width="19" height="19"><use href="#i-search"/></svg>
+        <input id="hero-search" type="text" placeholder="Recherchez tout : marchés publics, énergie, BRVM, Cotonou, dividende…" aria-label="Rechercher">
+      </label>
+      <button type="submit" class="hero-submit">Rechercher</button>
+    </form>
+    <p class="hero-hint">Recherche unifiée sur les opportunités, l'actualité business et le suivi BRVM — les réponses sont sourcées et cliquables pour aller plus loin.</p>
+
+    <div class="search-panel" id="search-panel" hidden>
+      <div class="search-loading" id="search-loading" hidden>Recherche en cours…</div>
+      <div id="search-content">
+        <p class="synthese" id="search-synthese"></p>
+        <div class="result-list" id="search-results-list"></div>
+        <div class="followup" id="search-suggestions"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="quote-strip">
+    <p class="label">Réflexion du jour</p>
+    <p class="q" id="quote-text">« Un marché mal desservi n'attend pas un grand plan — il attend quelqu'un qui commence petit et qui reste. »</p>
+  </div>
+
+  <section class="news-block" aria-labelledby="news-h">
+    <div class="section-head" style="padding-top:14px">
+      <h2 id="news-h" style="border:0; padding:0">Actualité business</h2>
+      <span class="meta">3 faits retenus aujourd'hui</span>
+    </div>
+  </section>
+
+  <div class="profile-block">
+    <p class="label">Mon profil — secteurs suivis en priorité (n'exclut jamais les autres)</p>
+    <div class="profile-chips" id="profile-chips"></div>
+  </div>
+
+  <section aria-labelledby="opp-h">
+    <div class="section-head">
+      <h2 id="opp-h">Opportunités du jour</h2>
+      <span class="meta" id="result-count"></span>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="Filtrer par secteur"></div>
+
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section class="brvm-panel" aria-labelledby="brvm-h">
+    <div class="brvm-head">
+      <h2 id="brvm-h"><svg width="17" height="17"><use href="#i-chart"/></svg> Suivi BRVM</h2>
+      <span class="meta"><span class="live-dot"></span> en direct (simulation)</span>
+    </div>
+    <div class="ticker-row" id="ticker-row"></div>
+    <p class="brvm-corr">Le secteur des services financiers pourrait être affecté par le maintien du taux directeur de la BCEAO ce trimestre — corrélation historiquement observée sur les valeurs du secteur, pas une prédiction de cours.</p>
+    <p class="brvm-disclaimer">Information factuelle, ne constitue pas un conseil en investissement. Pour toute décision d'exécution, contactez une société de gestion et d'intermédiation (SGI) agréée.</p>
+  </section>
+
+  <div class="settings-block">
+    <span>Tes préférences et opportunités suivies sont sauvegardées dans ce navigateur uniquement.</span>
+    <div style="display:flex; gap:8px">
+      <button onclick="exportFollowed()">Exporter mes suivis (JSON)</button>
+      <button onclick="resetAll()">Réinitialiser mes données</button>
+    </div>
+  </div>
+
+  <footer>
+    Radar — démonstration fonctionnelle, données simulées localement · Bénin, extension panafricaine prévue<br>
+    Une connexion réelle aux sources (SIGMAP, BRVM, presse) et l'envoi de SMS/email nécessitent un serveur — voir le document de synthèse du projet.
+  </footer>
+</div>
+
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modal-title">Titre</h3>
+      <button class="modal-close" aria-label="Fermer" onclick="closeModal()"><svg width="18" height="18"><use href="#i-x"/></svg></button>
+    </div>
+    <ol id="modal-steps"></ol>
+    <p class="src" id="modal-src"></p>
+  </div>
+</div>
+
+<script>
+const API_BASE = "/api"; // même origine que le front-end : aucune configuration nécessaire après déploiement
+
+const confidenceLabel = {confirme:"Confirmé", corrobore:"Corroboré", signal_faible:"Signal faible"};
+let activeSector = 'all';
+let sectorsCache = [];
+
+async function api(path, options={}){
+  const res = await fetch(API_BASE + path, {
+    headers: {"Content-Type":"application/json"},
+    ...options
+  });
+  if(!res.ok) throw new Error("Erreur API " + res.status + " sur " + path);
+  return res.json();
+}
+
+function renderSectorChips(sectors){
+  const el = document.getElementById('chips');
+  el.innerHTML = `<button class="chip active" data-sector="all">Tous</button>` +
+    sectors.map(s=>`<button class="chip" data-sector="${s}">${s}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activeSector = btn.dataset.sector;
+      el.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      btn.classList.add('active');
+      loadOpportunities();
+    });
+  });
+}
+
+async function renderProfileChips(){
+  const data = await api('/profile');
+  const preferred = JSON.parse(data.secteurs_preferes || '[]');
+  const el = document.getElementById('profile-chips');
+  el.innerHTML = sectorsCache.map(s=>`<button class="chip ${preferred.includes(s)?'profile-on':''}" data-p="${s}">${preferred.includes(s)?'★ ':''}${s}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const s = btn.dataset.p;
+      const idx = preferred.indexOf(s);
+      if(idx>-1) preferred.splice(idx,1); else preferred.push(s);
+      await api('/profile', {method:'POST', body: JSON.stringify({secteurs_preferes: preferred})});
+      renderProfileChips();
+      loadOpportunities();
+    });
+  });
+}
+
+async function loadOpportunities(){
+  const params = new URLSearchParams();
+  if(activeSector !== 'all') params.set('secteur', activeSector);
+  const data = await api('/opportunities?' + params.toString());
+  renderCards(data.opportunites);
+}
+
+function renderCards(list){
+  const cardsEl = document.getElementById('cards');
+  document.getElementById('visible-count').textContent = list.length;
+  document.getElementById('result-count').textContent = list.length + (list.length>1?' fiches affichées':' fiche affichée');
+
+  if(list.length === 0){
+    cardsEl.innerHTML = '';
+    let nr = document.querySelector('.no-result');
+    if(!nr){ nr = document.createElement('p'); nr.className='no-result'; cardsEl.after(nr); }
+    nr.textContent = 'Aucune opportunité ne correspond à ce filtre pour le moment.';
+    nr.style.display = 'block';
+    return;
+  }
+  const nr = document.querySelector('.no-result');
+  if(nr) nr.style.display = 'none';
+
+  cardsEl.innerHTML = list.map((o,i)=>`
+    <article class="card" style="animation-delay:${i*0.04}s">
+      <div class="card-top">
+        <span class="sector-tag">${o.secteur}</span>
+        <span class="stamp ${o.niveau_confiance}">${confidenceLabel[o.niveau_confiance]}</span>
+      </div>
+      <h3>${o.titre}</h3>
+      <p class="desc">${o.description}</p>
+      <div class="meta-row">
+        <span><svg width="12" height="12"><use href="#i-pin"/></svg>${o.localisation}</span>
+        <span><svg width="12" height="12"><use href="#i-cal"/></svg>${o.echeance || 'Sans échéance'}</span>
+      </div>
+      <div class="card-actions">
+        <button class="mini-btn ${o.followed?'on':''}" onclick="toggleFollow('${o.id}')"><svg width="12" height="12"><use href="#i-star"/></svg>${o.followed?'Suivi':'Suivre'}</button>
+        <button class="mini-btn" onclick="dismiss('${o.id}')"><svg width="12" height="12"><use href="#i-slash"/></svg>Pas pertinent</button>
+      </div>
+      <button class="dev-btn" onclick='openModal(${JSON.stringify(o).replace(/'/g,"&apos;")})'>Développer cette opportunité <svg width="14" height="14"><use href="#i-arrow"/></svg></button>
+    </article>
+  `).join('');
+}
+
+async function toggleFollow(id){ await api(`/opportunities/${id}/follow`, {method:'POST'}); loadOpportunities(); }
+async function dismiss(id){ await api(`/opportunities/${id}/dismiss`, {method:'POST'}); loadOpportunities(); }
+
+/* ===== Recherche intelligente unifiée ===== */
+const typeLabel = {opportunite:"Opportunité", actualite:"Actualité", brvm:"BRVM"};
+
+document.getElementById('hero-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const q = document.getElementById('hero-search').value.trim();
+  if(q) runSearch(q);
+});
+
+async function runSearch(query){
+  document.getElementById('hero-search').value = query;
+  const panel = document.getElementById('search-panel');
+  const loading = document.getElementById('search-loading');
+  const content = document.getElementById('search-content');
+  panel.hidden = false;
+  loading.hidden = false;
+  content.style.opacity = '0.4';
+  panel.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'nearest'});
+
+  try{
+    const data = await api('/search?q=' + encodeURIComponent(query));
+    renderSearchResults(data);
+  }catch(e){
+    document.getElementById('search-synthese').textContent = "Recherche impossible pour le moment : " + e.message;
+    document.getElementById('search-results-list').innerHTML = '';
+    document.getElementById('search-suggestions').innerHTML = '';
+  }
+  loading.hidden = true;
+  content.style.opacity = '1';
+}
+
+function renderSearchResults(data){
+  document.getElementById('search-synthese').textContent = data.synthese;
+
+  const list = document.getElementById('search-results-list');
+  list.innerHTML = data.results.length ? data.results.map(r => `
+    <button class="result-item" onclick='onResultClick(${JSON.stringify(r).replace(/'/g,"&apos;")})'>
+      <div class="r-top">
+        <span class="r-type">${typeLabel[r.type] || r.type}${r.secteur ? ' · ' + r.secteur : ''}</span>
+        ${r.niveau_confiance ? `<span class="stamp ${r.niveau_confiance}" style="transform:none; padding:2px 8px; font-size:9px">${confidenceLabel[r.niveau_confiance]}</span>` : ''}
+      </div>
+      <p class="r-title">${r.titre}</p>
+      <p class="r-extract">${r.extrait}</p>
+    </button>
+  `).join('') : `<p class="no-result" style="padding:0">Aucun résultat direct — essaie une suggestion ci-dessous ou une autre formulation.</p>`;
+
+  const sugg = document.getElementById('search-suggestions');
+  sugg.innerHTML = data.suggestions.map(s => `<button type="button" class="followup-chip" onclick="runSearch('${s.replace(/'/g,"\\'")}')">${s}</button>`).join('');
+}
+
+async function onResultClick(r){
+  if(r.type === 'opportunite'){
+    const o = await api('/opportunities/' + r.id);
+    openModal(o);
+  } else {
+    // Pour l'actualité et le BRVM, relancer une recherche affinée sur le secteur ou le titre
+    runSearch(r.secteur && r.secteur !== 'BRVM' ? r.secteur : r.titre);
+  }
+}
+
+
+async function runRealScan(){
+  const btn = document.getElementById('scan-real-btn');
+  const label = document.getElementById('scan-real-btn-label');
+  btn.disabled = true; label.textContent = "Connexion à SIGMAP…"; btn.querySelector('svg').classList.add('spin');
+  document.getElementById('status-line').textContent = "Récupération des vrais avis publiés sur SIGMAP/SBEE…";
+  try{
+    const data = await api('/scan/real', {method:'POST'});
+    document.getElementById('status-line').textContent = data.message;
+    await loadOpportunities();
+    await renderAlerts();
+  } catch(e){
+    document.getElementById('status-line').textContent = "Scan réel impossible : " + e.message;
+  }
+  btn.disabled = false; label.textContent = "Scan réel (3 sources)"; btn.querySelector('svg').classList.remove('spin');
+}
+
+async function runScan(){
+  const btn = document.getElementById('scan-btn');
+  const label = document.getElementById('scan-btn-label');
+  btn.disabled = true; label.textContent = "Scan en cours…"; btn.querySelector('svg').classList.add('spin');
+  document.getElementById('status-line').textContent = "Analyse des sources en cours…";
+  try{
+    const data = await api('/scan/run', {method:'POST'});
+    document.getElementById('doc-count').textContent = data.scan_metadata.nombre_documents_analyses;
+    const d = new Date(data.scan_metadata.date_scan);
+    document.getElementById('scan-time').textContent = d.toLocaleDateString('fr-FR') + ' — ' + d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('status-line').textContent = data.message;
+    await loadOpportunities();
+    await renderAlerts();
+  } catch(e){
+    document.getElementById('status-line').textContent = "Erreur : impossible de joindre le backend (" + e.message + ").";
+  }
+  btn.disabled = false; label.textContent = "Lancer un scan"; btn.querySelector('svg').classList.remove('spin');
+}
+
+async function renderAlerts(){
+  const data = await api('/alerts');
+  const list = document.getElementById('alert-list');
+  const unread = data.alerts.filter(a=>!a.lu).length;
+  const badge = document.getElementById('alert-count');
+  if(unread>0){ badge.style.display='flex'; badge.textContent = unread; } else { badge.style.display='none'; }
+  list.innerHTML = data.alerts.length
+    ? data.alerts.map(a=>`<div class="alert-item">${a.texte}<span class="t">${new Date(a.date_creation).toLocaleString('fr-FR')}</span></div>`).join('')
+    : `<div class="alert-empty">Aucune alerte pour le moment. Lance un scan pour en générer.</div>`;
+}
+async function toggleAlerts(){
+  const panel = document.getElementById('alert-panel');
+  panel.classList.toggle('open');
+  if(panel.classList.contains('open')){ await api('/alerts/read', {method:'POST'}); await renderAlerts(); }
+}
+document.addEventListener('click', e=>{
+  const panel = document.getElementById('alert-panel');
+  if(panel.classList.contains('open') && !panel.contains(e.target) && !e.target.closest('#bell-btn')){ panel.classList.remove('open'); }
+});
+
+async function loadNews(){
+  const data = await api('/news');
+  const el = document.querySelector('.news-block');
+  const items = data.actualite_business.map(n=>`
+    <div class="news-item"><span class="fait">${n.fait}</span><span class="arrow">→</span><span class="impl">${n.implication}</span></div>
+  `).join('');
+  const head = el.querySelector('.section-head');
+  head.insertAdjacentHTML('afterend', items);
+}
+
+async function loadBrvm(){
+  const data = await api('/brvm');
+  document.getElementById('ticker-row').innerHTML = data.valeurs_suivies.map(v=>{
+    if(v.evenement_corporatif){
+      return `<div class="ticker"><p class="code">${v.code} · ${v.nom}</p><p class="val">Événement</p><p class="chg">${v.evenement_corporatif}</p></div>`;
+    }
+    const dir = v.variation_pct>=0?'up':'down';
+    return `<div class="ticker"><p class="code">${v.code} · ${v.nom}</p><p class="val">${Math.round(v.cours).toLocaleString('fr-FR')} FCFA</p><p class="chg ${dir}">${v.variation_pct>=0?'▲ +':'▼ '}${v.variation_pct.toFixed(1)}%</p></div>`;
+  }).join('');
+  document.querySelector('.brvm-corr').textContent = data.correlations_sectorielles[0]?.commentaire || '';
+  document.querySelector('.brvm-disclaimer').textContent = data.disclaimer;
+}
+
+function openModal(o){
+  document.getElementById('modal-title').textContent = o.titre;
+  document.getElementById('modal-steps').innerHTML = `
+    <li>${o.action_suggeree}</li>
+    <li>Vérifier chaque source citée avant d'engager des ressources.</li>
+    <li>Documenter les prochaines étapes dans ton propre suivi de projet.</li>`;
+  document.getElementById('modal-src').textContent = 'Sources : ' + o.sources.map(s=>`${s.nom} (${s.date_publication})`).join(' · ');
+  document.getElementById('modal-bg').classList.add('open');
+  document.getElementById('modal-title').focus();
+}
+function closeModal(){ document.getElementById('modal-bg').classList.remove('open'); }
+document.getElementById('modal-bg').addEventListener('click', e=>{ if(e.target.id==='modal-bg') closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal(); document.getElementById('alert-panel').classList.remove('open'); } });
+
+function exportFollowed(){
+  api('/opportunities/followed').then(data=>{
+    const blob = new Blob([JSON.stringify(data.opportunites, null, 2)], {type:"application/json"});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = "radar-benin-opportunites-suivies.json";
+    a.click();
+  });
+}
+function resetAll(){
+  document.getElementById('status-line').textContent = "Pour réinitialiser les données côté serveur, relance 'python3 seed.py' dans le backend.";
+}
+
+async function init(){
+  document.getElementById('status-line').textContent = "Connexion au backend...";
+  try{
+    await api('/health');
+    const sectorsData = await api('/sectors');
+    sectorsCache = sectorsData.secteurs;
+    renderSectorChips(sectorsCache);
+    await renderProfileChips();
+    await loadOpportunities();
+    await loadNews();
+    await loadBrvm();
+    await renderAlerts();
+    document.getElementById('status-line').textContent = "Connecté au backend (" + API_BASE + ").";
+  } catch(e){
+    document.getElementById('status-line').textContent = "Backend injoignable sur " + API_BASE + " — vérifie que le serveur est démarré.";
+  }
+}
+init();
+</script>
+
+</body>
+</html>
